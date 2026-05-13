@@ -13,18 +13,10 @@ export const sendAIMessage = async (
   payload: SendAIMessagePayload,
 ): Promise<AIChatResponse> => {
   try {
-    console.log("🚀 Sending AI request...");
-    console.log("Payload:", payload);
-
     const res = await api.post("/ai/chat", payload);
-
-    console.log("✅ AI response:");
-    console.log(res.data);
 
     return res.data;
   } catch (error: any) {
-    console.log("❌ FRONTEND AI ERROR:");
-    console.log(error);
     console.log(error.response?.data);
 
     throw error;

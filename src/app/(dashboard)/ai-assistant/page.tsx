@@ -70,12 +70,9 @@ export default function AIAssistantPage() {
     setIsTyping(true);
 
     try {
-      console.log("📤 User question:", question);
       const res = await sendAIMessage({
         question,
       });
-      console.log("📥 AI answer:", res);
-
       const aiMessage: Message = {
         id: `${Date.now()}-assistant`,
         role: "assistant",
